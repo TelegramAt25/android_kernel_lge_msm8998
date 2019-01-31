@@ -653,6 +653,9 @@ CLANG_FLAGS	+= $(call cc-option, -Wno-default-const-init-field-unsafe)
 CLANG_FLAGS	+= $(call cc-option, -Wno-default-const-init-var-unsafe)
 KBUILD_CFLAGS	+= $(CLANG_FLAGS)
 KBUILD_AFLAGS	+= $(CLANG_FLAGS)
+ifeq ($(ld-name),lld)
+KBUILD_CFLAGS += -fuse-ld=lld
+endif
 endif
 
 # Make toolchain changes before including arch/$(SRCARCH)/Makefile to ensure
