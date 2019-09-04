@@ -180,4 +180,7 @@ const struct sched_class stop_sched_class = {
 	.dec_hmp_sched_stats	= dec_hmp_sched_stats_stop,
 	.fixup_hmp_sched_stats	= fixup_hmp_sched_stats_stop,
 #endif
+#ifdef CONFIG_SCHED_WALT
+	.fixup_cumulative_runnable_avg = walt_fixup_cumulative_runnable_avg,
+#endif
 };
