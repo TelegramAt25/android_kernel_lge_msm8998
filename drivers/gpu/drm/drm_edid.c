@@ -2813,8 +2813,9 @@ cea_mode_alternate_clock(const struct drm_display_mode *cea_mode)
  * Return: The CEA Video ID (VIC) of the mode or 0 if it isn't a CEA-861
  * mode.
  */
-u8 drm_match_cea_mode(const struct drm_display_mode *to_match)
+inline u8 drm_match_cea_mode(const struct drm_display_mode *to_match)
 {
+#if 0
 	u8 mode;
 
 	if (!to_match->clock)
@@ -2833,6 +2834,7 @@ u8 drm_match_cea_mode(const struct drm_display_mode *to_match)
 		    drm_mode_equal_no_clocks_no_stereo(to_match, cea_mode))
 			return mode + 1;
 	}
+#endif
 	return 0;
 }
 EXPORT_SYMBOL(drm_match_cea_mode);
