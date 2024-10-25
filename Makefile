@@ -713,6 +713,9 @@ LDFLAGS  += -O3
 LDFLAGS  += $(call ld-option,--plugin-opt=O3)
 endif
 
+# Enable hot cold split optimization
+KBUILD_CFLAGS += $(call cc-option,-mllvm -hot-cold-split=true)
+
 ifdef CONFIG_CC_WERROR
 KBUILD_CFLAGS	+= -Werror
 endif
