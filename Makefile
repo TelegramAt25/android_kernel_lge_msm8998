@@ -702,14 +702,16 @@ KBUILD_CFLAGS	+= $(call cc-disable-warning, address-of-packed-member)
 KBUILD_CFLAGS	+= $(call cc-disable-warning, attribute-alias)
 KBUILD_CFLAGS	+= $(call cc-disable-warning, address-of-packed-member)
 
-ifdef CONFIG_CC_OPTIMIZE_FOR_SIZE
-KBUILD_CFLAGS	+= -Os
+ifeq ($(CONFIG_CC_OPTIMIZE_FOR_SIZE), y)
+KBUILD_CFLAGS   += -Os
+KBUILD_AFLAGS   += -Os
+LDFLAGS  += -Os
+LDFLAGS  += $(call ld-option,--plugin-opt=Os)
 else
-ifdef CONFIG_PROFILE_ALL_BRANCHES
-KBUILD_CFLAGS	+= -O2
-else
-KBUILD_CFLAGS   += -O2
-endif
+KBUILD_CFLAGS   += -O3
+KBUILD_AFLAGS   += -O3
+LDFLAGS  += -O3
+LDFLAGS  += $(call ld-option,--plugin-opt=O3)
 endif
 
 ifdef CONFIG_CC_WERROR
