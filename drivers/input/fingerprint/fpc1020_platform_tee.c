@@ -188,8 +188,6 @@ static int select_pin_ctl(struct fpc1020_data *fpc1020, const char *name)
 					fpc1020->pinctrl_state[i]);
 			if (rc)
 				dev_err(dev, "cannot select '%s'\n", name);
-			else
-				dev_info(dev, "Selected '%s'\n", name);
 			goto exit;
 		}
 	}
