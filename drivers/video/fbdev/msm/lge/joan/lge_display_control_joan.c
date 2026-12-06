@@ -68,10 +68,17 @@ static void lge_display_control_store_joan(struct mdss_dsi_ctrl_pdata *ctrl_pdat
 		return;
 	}
 
+#if defined(CONFIG_LGE_DISPLAY_VR_MODE)
 	lge_dsi_cmds_list[0].lge_dsi_cmds.cmds[0].payload[1] = ((lge_ctrl_pdata->dgc_status << 7) & 0x80) | \
 			((lge_ctrl_pdata->sharpness_status << 6) & 0x40) | ((lge_ctrl_pdata->boost_status << 5) & 0x20) | \
 			((lge_ctrl_pdata->contrast_status << 4) & 0x10) | ((lge_ctrl_pdata->vr_status << 3) & 0x08) | \
 			((lge_ctrl_pdata->color_manager_status << 2) & 0x04) | (lge_ctrl_pdata->color_manager_mode & 0x03);
+#else
+	lge_dsi_cmds_list[0].lge_dsi_cmds.cmds[0].payload[1] = ((lge_ctrl_pdata->dgc_status << 7) & 0x80) | \
+			((lge_ctrl_pdata->sharpness_status << 6) & 0x40) | ((lge_ctrl_pdata->boost_status << 5) & 0x20) | \
+			((lge_ctrl_pdata->contrast_status << 4) & 0x10) | \
+			((lge_ctrl_pdata->color_manager_status << 2) & 0x04) | (lge_ctrl_pdata->color_manager_mode & 0x03);
+#endif
 
 	lge_ctrl_pdata->hbm_mode = (lge_dsi_cmds_list[1].lge_dsi_cmds.cmds[0].payload[1] & 0x0C) >> 2;
 
