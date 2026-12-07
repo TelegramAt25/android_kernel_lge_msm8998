@@ -385,7 +385,7 @@ fake_end:
 	power_supply_changed(chip->wlc_psy);
 
 fake_log:
-	pr_idt(IDT_UPDATE, "idtp9223_set_fake_online [%d/%d]\n", chip->status_fake_online, qipma_on_status);
+	pr_debug("idtp9223_set_fake_online [%d/%d]\n", chip->status_fake_online, qipma_on_status);
 }
 
 static void idtp9223_set_current(struct work_struct *work) {
