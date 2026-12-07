@@ -122,7 +122,6 @@ struct idtp9223_chip {
 	struct power_supply_desc	wlc_psy_desc;
 
 	/* Schedule work*/
-	struct delayed_work 	wlc_monitor;
 	struct delayed_work		wlc_set_online;
 	struct delayed_work		wlc_set_current;
 	struct delayed_work		wlc_check_online;
@@ -908,38 +907,6 @@ static int psy_property_writeable(struct power_supply *psy,
 	return rc;
 }
 
-static void idtp9223_monitor(struct work_struct* work) {
-	struct idtp9223_chip* chip = container_of(work, struct idtp9223_chip,
-		wlc_monitor.work);
-
-	union power_supply_propval pval = {0, };
-	int enabled = idtp9223_is_enabled(chip);
-	int alive = idtp9223_is_online(chip);
-	int od2 = gpio_get_value(chip->gpio_interrupt);
-	int qipma_on = 0;
-	u8 vout_result = 0;
-
-	if (!chip->dc_psy) {
-		pr_idt(IDT_ERROR, "Couldn't get dc psy!\n");
-	} else {
-		chip->dc_psy->desc->get_property(chip->dc_psy, POWER_SUPPLY_PROP_QIPMA_ON, &pval);
-		qipma_on = pval.intval;
-	}
-
-	if (alive)
-		idtp9223_reg_read(chip->wlc_client, chip->REG_ADDR_VOUT, &vout_result);
-
-	pr_idt(IDT_MONITOR, "[USB]%d [ALV]%d [OD2]%d [QIPMA]%d [VOUT]%02x\n",
-			!enabled, alive, od2, qipma_on, vout_result);
-
-	if (false) {
-		idtp9223_reg_dump(chip);
-	}
-
-	schedule_delayed_work(&chip->wlc_monitor, round_jiffies_relative
-		(msecs_to_jiffies(1000*30)));
-}
-
 static void idtp9223_timer_maxinput(struct work_struct* work) {
 	struct idtp9223_chip* chip = container_of(work, struct idtp9223_chip,
 			wlc_timer_maxinput.work);
@@ -1172,7 +1139,6 @@ static int idtp9223_remove(struct i2c_client* client) {
 
 	if (chip) {
 		/* Clear descripters */
-		cancel_delayed_work_sync(&chip->wlc_monitor);
 		power_supply_unregister(chip->wlc_psy);
 
 		if (delayed_work_pending(&chip->wlc_timer_maxinput))
@@ -1257,7 +1223,6 @@ static int idtp9223_probe(struct i2c_client *client,
 	chip->wlc_chg_current = CHG_CURRENT_MAX;
 	chip->fast_wlc_chg_current = CHG_CURRENT_MAX;
 
-	INIT_DELAYED_WORK(&chip->wlc_monitor, idtp9223_monitor);
 	INIT_DELAYED_WORK(&chip->wlc_set_online, idtp9223_set_online);
 	INIT_DELAYED_WORK(&chip->wlc_set_current, idtp9223_set_current);
 	INIT_DELAYED_WORK(&chip->wlc_check_online, idtp9223_check_online);
@@ -1280,8 +1245,6 @@ static int idtp9223_probe(struct i2c_client *client,
 		pr_idt(IDT_ERROR, "notifier call back fail\n");
 		goto error;
 	}
-
-	schedule_delayed_work(&chip->wlc_monitor, 0);
 
 	pr_idt(IDT_VERBOSE, "Complete probing IDTP9223\n");
 
