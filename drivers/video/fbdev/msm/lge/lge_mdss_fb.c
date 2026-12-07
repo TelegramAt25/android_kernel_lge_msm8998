@@ -20,10 +20,6 @@
 #include <soc/qcom/lge/power/lge_power_class.h>
 #include <soc/qcom/smem.h>
 #endif
-#ifdef CONFIG_LGE_PM_LGE_POWER_CLASS_CABLE_DETECT
-#include <soc/qcom/lge/power/lge_cable_detect.h>
-#else
-#endif
 #include <linux/power/lge_battery_id.h>
 #include "lge_mdss_display.h"
 
@@ -53,52 +49,7 @@ static inline bool is_blank_called(void)
 static inline bool is_factory_cable(void)
 {
 	unsigned int cable_info;
-#ifdef CONFIG_LGE_PM_LGE_POWER_CLASS_CABLE_DETECT
-	struct lge_power *lge_cd_lpc;
-	union lge_power_propval lge_val = {0,};
-	int rc;
-	unsigned int *p_cable_type = NULL;
-	unsigned int cable_smem_size = 0;
-
-	lge_cd_lpc = lge_power_get_by_name("lge_cable_detect");
-	if (!lge_cd_lpc) {
-		pr_err("lge_cd_lpc is not yet ready\n");
-		p_cable_type = smem_get_entry(SMEM_ID_VENDOR1,
-					&cable_smem_size, 0, 0);
-		if (p_cable_type)
-			cable_info = *p_cable_type;
-		else
-			return  false;
-
-		pr_err("cable %d\n", cable_info);
-#if !defined(CONFIG_LGE_PM_EMBEDDED_BATTERY)
-		if (cable_info == LT_CABLE_56K ||
-			cable_info == LT_CABLE_130K ||
-			cable_info == LT_CABLE_910K)
-#else
-		if (cable_info == LT_CABLE_130K ||
-			cable_info == LT_CABLE_910K)
-#endif
-			return true;
-	} else {
-		rc = lge_cd_lpc->get_property(lge_cd_lpc,
-				LGE_POWER_PROP_CABLE_TYPE, &lge_val);
-		cable_info = lge_val.intval;
-
-#if !defined(CONFIG_LGE_PM_EMBEDDED_BATTERY)
-		if (cable_info == CABLE_ADC_56K ||
-			cable_info == CABLE_ADC_130K ||
-			cable_info == CABLE_ADC_910K) {
-#else
-		if (cable_info == CABLE_ADC_130K ||
-			cable_info == CABLE_ADC_910K) {
-#endif
-
-				pr_err("lge_cd_lpc is ready, cable_info = %d\n", cable_info);
-				return true;
-		}
-	}
-#elif defined (CONFIG_LGE_PM_CABLE_DETECTION)
+#if defined (CONFIG_LGE_PM_CABLE_DETECTION)
 	cable_info = lge_pm_get_cable_type();
 
 #if !defined(CONFIG_LGE_PM_EMBEDDED_BATTERY)

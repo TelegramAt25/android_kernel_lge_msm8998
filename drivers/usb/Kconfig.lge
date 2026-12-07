@@ -32,7 +32,6 @@ config LGE_USB_CONFIGFS_LAF
 config LGE_USB_FACTORY
 	boolean "Force full speed support if pif is connected in LGE Android"
 	depends on LGE_USB_GADGET
-	depends on LGE_PM_LGE_POWER_CLASS_CABLE_DETECT
 	help
 	   This feature is that USB set forcely full speed if pif cable is
 	   connected. It is only for PIF cable, not normal USB cable.
