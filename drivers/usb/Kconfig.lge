@@ -152,16 +152,6 @@ config LGE_USB_SUPPORT_LIST_SOUND
 	depends on LGE_USB
 	select SND_USB
 	select SND_USB_AUDIO
-	select SND_USB_UA101
-	select SND_USB_CAIAQ
-	select SND_USB_CAIAQ_INPUT
-	select SND_USB_6FIRE
-	select SND_USB_HIFACE
-	select SND_BCD2000
-	select SND_USB_POD
-	select SND_USB_PODHD
-	select SND_USB_TONEPORT
-	select SND_USB_VARIAX
 	select SND_USB_AUDIO_QMI
 	help
 	  sound devices include specials, change to yes here to support high
