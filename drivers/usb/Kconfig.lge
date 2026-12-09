@@ -182,7 +182,6 @@ config LGE_USB_SUPPORT_LIST_SERIAL
 	select USB_SERIAL
 	select USB_SERIAL_GENERIC
 	select USB_SERIAL_FTDI_SIO
-	select USB_SERIAL_PL2303
 	help
 	  serial devices include specials, change to yes here to support high
 	  compatiblily usb host devices
