@@ -79,22 +79,11 @@ config LGE_USB_SUPPORT_LIST_HID
 	select HID_GENERIC
 	select USB_HID
 	select USB_HIDDEV
-	select HID_A4TECH
 	select HID_APPLE
-	select HID_BELKIN
-	select HID_CHERRY
-	select HID_CHICONY
-	select HID_CYPRESS
 	select HID_DRAGONRISE
-	select HID_EZKEY
-	select HID_KYE
-	select HID_GYRATION
-	select HID_TWINHAN
-	select HID_KENSINGTON
 	select HID_LOGITECH
 	select HID_MAGICMOUSE
 	select HID_MICROSOFT
-	select HID_MONTEREY
 	select HID_PANTHERLORD
 	select HID_PS3REMOTE
 	select HID_SAMSUNG
@@ -102,13 +91,9 @@ config LGE_USB_SUPPORT_LIST_HID
 	select HID_SUNPLUS
 	select HID_GREENASIA
 	select GREENASIA_FF
-	select HID_SMARTJOYPLUS
-	select HID_TOPSEED
-	select HID_THRUSTMASTER
 	select HID_WACOM
 	select HID_WACOM_POWER_SUPPLY
 	select HID_WIIMOTE
-	select HID_ZEROPLUS
 	help
 	  hid devices include specials, change to yes here to support high
 	  compatiblily usb host devices.
