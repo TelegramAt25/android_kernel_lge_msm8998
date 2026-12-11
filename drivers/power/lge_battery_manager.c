@@ -570,6 +570,7 @@ static bool batt_mngr_get_charging_data(struct batt_mngr *bm){
 	return true;
 }
 
+#ifdef BM_LDB_LOG
 #define PRIOR_STAND 1000
 static void batt_mngr_status_check(struct batt_mngr *bm, char *log){
 	int status;
@@ -615,9 +616,12 @@ static void batt_mngr_status_check(struct batt_mngr *bm, char *log){
 	}
 	batt_mngr_battery_status(bm, NORMAL, log);
 }
+#endif
 
 static void batt_mngr_parameter_logger(struct batt_mngr *bm){
+#ifdef BM_LDB_LOG
 	char log[LOG_MAX_LENGTH] = {0};
+#endif
 	int i;
 
 	if(!batt_mngr_get_charging_data(bm))
