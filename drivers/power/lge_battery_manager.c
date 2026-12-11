@@ -10,7 +10,7 @@
 #include <linux/string.h>
 
 #include <linux/qpnp/qpnp-adc.h>
-#define BM_LDB_LOG
+//#define BM_LDB_LOG
 
 #define BATT_MANAGER_NAME "lge,battery_manager"
 #define BM_PSY_NAME "battery_manager"
